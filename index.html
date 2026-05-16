@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MeetPilot 视频会议助手</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <div class="brand">
+          <div class="brand-mark">MP</div>
+          <div>
+            <strong>MeetPilot</strong>
+            <span>会议数字大脑</span>
+          </div>
+        </div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="home" type="button">总览</button>
+          <button class="nav-item" data-view="prep" type="button">会前引擎</button>
+          <button class="nav-item" data-view="post" type="button">会后中枢</button>
+          <button class="nav-item" data-view="archive" type="button">全局沉淀</button>
+        </nav>
+        <div class="sidebar-note">
+          <span class="status-dot"></span>
+          <p>Demo 模式：AI、上传、分发均为可演示模拟。</p>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="topbar" aria-label="应用状态">
+          <div>
+            <p class="eyebrow">轻量级视频会议助手</p>
+            <h1>把会议从零散对话变成可执行数据流</h1>
+          </div>
+          <div class="quick-stats" aria-label="会议统计">
+            <div><strong id="stat-meetings">3</strong><span>历史会议</span></div>
+            <div><strong id="stat-actions">7</strong><span>待办事项</span></div>
+            <div><strong>92%</strong><span>信息命中</span></div>
+          </div>
+        </section>
+
+        <section class="view active" id="home-view">
+          <div class="action-grid">
+            <button class="primary-entry" data-view="prep" type="button">
+              <span>创建新会议准备</span>
+              <small>粘贴背景，生成议程，打包资料</small>
+            </button>
+            <button class="primary-entry accent" data-view="post" type="button">
+              <span>处理刚结束的会议</span>
+              <small>导入记录，提取决策与待办卡片</small>
+            </button>
+          </div>
+
+          <div class="dashboard-layout">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">近期会议</p>
+                  <h2>正在形成闭环的讨论</h2>
+                </div>
+                <button class="ghost-button" data-view="archive" type="button">查看全部</button>
+              </div>
+              <div class="meeting-list" id="recent-meetings"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">决策雷达</p>
+                  <h2>会议数据流</h2>
+                </div>
+              </div>
+              <div class="flow-map" aria-label="会议工作流">
+                <div><strong>资料</strong><span>聊天 / 邮件 / 文件</span></div>
+                <div><strong>议程</strong><span>目标 / 背景 / 产出</span></div>
+                <div><strong>纪要</strong><span>决策 / 待办 / 来源</span></div>
+                <div><strong>沉淀</strong><span>项目 / 标签 / 检索</span></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="prep-view">
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">会前引擎</p>
+                  <h2>智能议程面板</h2>
+                </div>
+              </div>
+              <form class="form-stack" id="prep-form">
+                <label>
+                  会议主题
+                  <input id="meeting-title" value="视频会议助手 MVP 评审" />
+                </label>
+                <label>
+                  项目名称
+                  <input id="project-name" value="MeetPilot 产品化" />
+                </label>
+                <label>
+                  参会人
+                  <input id="participants" value="产品、设计、前端、算法、运营" />
+                </label>
+                <label>
+                  会议时间
+                  <input id="meeting-time" type="datetime-local" value="2026-05-18T10:00" />
+                </label>
+                <label>
+                  背景材料
+                  <textarea id="background-input">团队需要在本周确认视频会议助手的 MVP 范围，重点围绕会前资料聚合、会后纪要提取、待办责任人和历史决议检索。设计侧希望首屏足够轻，工程侧希望先用 mock AI 完成闭环。</textarea>
+                </label>
+                <button class="solid-button" type="submit">生成结构化议程</button>
+              </form>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">资料包</p>
+                  <h2>一站式会前同步</h2>
+                </div>
+                <button class="ghost-button" id="share-link" type="button">复制链接</button>
+              </div>
+              <div class="drop-zone" id="drop-zone">
+                <strong>拖拽文件到这里</strong>
+                <span>或点击添加模拟资料</span>
+              </div>
+              <div class="file-list" id="file-list"></div>
+              <div class="agenda-preview" id="agenda-preview"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="post-view">
+          <div class="split-workbench">
+            <section class="panel transcript-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">会后中枢</p>
+                  <h2>原始会议记录</h2>
+                </div>
+                <button class="ghost-button" id="use-selection" type="button">补充选中文本</button>
+              </div>
+              <textarea id="transcript-input">王经理：今天先确定 MVP 范围，不做真实日历同步，先把会前资料聚合和会后待办提取跑通。
+李娜：设计这边周三前给出首页、会前、会后三个核心页面的高保真稿，验收标准是能完整走完 demo。
+陈强：前端周五前完成静态演示版本，先用 mock AI 返回纪要和待办卡片。
+王经理：算法接口先预留，真实模型接入放到下一阶段。下周一我们做一次内部评审。</textarea>
+              <button class="solid-button" id="extract-btn" type="button">提取纪要与待办</button>
+            </section>
+
+            <section class="panel result-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">智能结果</p>
+                  <h2>可编辑纪要与 Action Cards</h2>
+                </div>
+                <button class="ghost-button" id="save-meeting" type="button">保存沉淀</button>
+              </div>
+              <label class="summary-editor">
+                会议摘要
+                <textarea id="summary-output"></textarea>
+              </label>
+              <div class="decision-list" id="decision-list"></div>
+              <div class="cards-grid" id="action-cards"></div>
+              <div class="distribution-bar">
+                <button class="ghost-button" id="copy-followup" type="button">复制跟进文本</button>
+                <button class="solid-button" id="mock-send" type="button">模拟一键分发</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="archive-view">
+          <section class="panel">
+            <div class="panel-heading archive-heading">
+              <div>
+                <p class="eyebrow">全局沉淀池</p>
+                <h2>会议知识图谱</h2>
+              </div>
+              <label class="search-box">
+                <span>搜索</span>
+                <input id="archive-search" placeholder="项目、标签、决议、负责人" />
+              </label>
+            </div>
+            <div class="tag-row" id="tag-row"></div>
+            <div class="archive-list" id="archive-list"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
